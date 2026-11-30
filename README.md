@@ -1,13 +1,12 @@
-# ITSE305-PropertyMarketPlaceSystem
+# ITSE403-PropertyMarketPlaceSystem
 
-| Student Name          | Student ID | Use Case                                         | Responsibilities                                                                  |
-| --------------------- | ---------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Taha Fadhel A. Jabbar | 202308948  | **UC-1: Manage User Accounts**                   | • Create an account <br> • Login <br> • Reset Password <br> • Manage account info |
-| Hasan Hisham Ali      | 202303350  | **UC-2: Search for Properties**                  | • Filter properties                                                               |
-| Zuhair Mohammed       | 202308683  | **UC-3: Manage and Compare Favorite Properties** | • Manage favourite properties <br> • Compare two properties                       |
-| Ali Mohammed Abbas    | 202309001  | **UC-4: Manage Properties**                      | • List property <br> • Delete property <br> • Modify property                     |
+| Student Name          | Student ID | Functionality                                 |
+| --------------------- | ---------- | ------------------------------------------------ 
+| Taha Fadhel A. Jabbar | 202308948  | **Visit Request Management**                   |
+| Hasan Hisham Ali      | 202303350  | **Search for Properties**                  |
+| Zuhair Mohammed       | 202308683  | Manage and Compare Favorite Properties** | 
+| Ali Mohammed Abbas    | 202309001  | **Manage Properties**                      | 
 
-Review Plan: [Click here to view the review plan](./review_plan.md)
 
 ## Project Structure
 ```
@@ -46,11 +45,6 @@ Review Plan: [Click here to view the review plan](./review_plan.md)
 │   │
 │   └── test
 │       └── java
-│           ├── RandoopTests/                                # Automatically generated regression tests
-│           │   ├── ManageFavouriteProperties
-│           │   ├── ManageProperties
-│           │   ├── ManageUserAccounts
-│           │   └── SearchForProperties
 │           └── tests/                                       # Manual unit tests
 │               ├── ManageFavouriteProperties
 │               ├── ManageProperties
@@ -59,7 +53,6 @@ Review Plan: [Click here to view the review plan](./review_plan.md)
 │               └── ManageViewingRequests
 │
 ├── target                                                   # Maven build output (ignored in Git)
-└── task_distribution.pdf
 
 ```
 
@@ -71,15 +64,3 @@ Use Java 21 and Maven.
 mvn clean verify
 java -cp target/classes PropertyMarketPlaceSystem.Main
 ```
-
-The build runs the handwritten tests and the Randoop regression suites. In the console, each action reads its fields before validating them. Use the ID shown in search results with **View Property Details**. To retry a password reset, select **Reset Password** again and submit the email, old password, and new password together.
-
-## Schedule a Visit
-
-After signing in, choose **Request a visit** from **5. Schedule a Visit** or **2. Search for Properties**. Enter the property ID and a future date and time using day/month/year and 24-hour local time, for example `1/12/2026 16:30`. If the owner has set a visit window, the app shows it before asking for a time. Any future time within the window is valid, including its endpoints.
-
-To respond as an owner, open **Schedule a Visit** and choose **4. View received visit requests**. The app lists the requests for your properties and lets you accept or decline a pending request by ID.
-
-Owners can use **5. Set or change a visit window** or **6. Remove a visit window**. Window changes apply to new requests. Requesters can see their requests and cancel a pending request or an accepted upcoming visit.
-
-Visit requests and visit windows are stored in memory for the current run.
