@@ -8,6 +8,11 @@
 | Ali Mohammed Abbas    | 202309001  | **Manage Properties**                      | 
 
 
+## Testing Coverage Criteria
+1. 100% statement coverage
+2. At least 80% branch coverage
+
+
 ## Project Structure
 ```
 
