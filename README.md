@@ -1,13 +1,12 @@
 # ITSE403-PropertyMarketPlaceSystem
 
-| Student Name          | Student ID | Use Case                                         | Responsibilities                                                                  |
-| --------------------- | ---------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Taha Fadhel A. Jabbar | 202308948  | **UC-1: Manage User Accounts**                   | • Create an account <br> • Login <br> • Reset Password <br> • Manage account info |
-| Hasan Hisham Ali      | 202303350  | **UC-2: Search for Properties**                  | • Filter properties                                                               |
-| Zuhair Mohammed       | 202308683  | **UC-3: Manage and Compare Favorite Properties** | • Manage favourite properties <br> • Compare two properties                       |
-| Ali Mohammed Abbas    | 202309001  | **UC-4: Manage Properties**                      | • List property <br> • Delete property <br> • Modify property                     |
+| Student Name          | Student ID | Funcitonality
+| --------------------- | ---------- | ------------------------------------------------
+| Taha Fadhel A. Jabbar | 202308948  | Manage Visit Requests
+| Hasan Hisham Ali      | 202303350  | Manage Properties
+| Zuhair Mohammed       | 202308683  | Manage and Compare Favorite Properties
+| Ali Mohammed Abbas    | 202309001  | Search for Properties
 
-Review Plan: [Click here to view the review plan](./review_plan.md)
 
 ## Project Structure
 ```
@@ -28,13 +27,13 @@ Review Plan: [Click here to view the review plan](./review_plan.md)
 │   │           ├── ManageProperties/
 │   │           │   └── ManageProperties.java                # Property listing, creation, editing, and deletion
 │   │           ├── ManageViewingRequests/
-│   │           │   └── ManageViewingRequests.java          # Visit scheduling menu and operations
+│   │           │   └── ManageVisitRequests.java          # Visit scheduling menu and operations
 │   │           ├── DataLayer/                               # In-memory data access and models
 │   │           │   ├── Datastore.java
 │   │           │   ├── ManageFavouritePropertiesDL.java
 │   │           │   ├── ManagePropertiesDL.java
 │   │           │   ├── ManageUserAccountsDL.java
-│   │           │   ├── ManageViewingRequestsDL.java
+│   │           │   ├── ManageVisitRequestsDL.java
 │   │           │   ├── SearchForPropertiesDL.java
 │   │           │   └── Models/
 │   │           │       ├── FavouriteProperty.java
@@ -56,7 +55,7 @@ Review Plan: [Click here to view the review plan](./review_plan.md)
 │               ├── ManageProperties
 │               ├── ManagerUserAccounts
 │               ├── SearchForProperties
-│               └── ManageViewingRequests
+│               └── ManageVisitRequests
 │
 ├── target                                                   # Maven build output (ignored in Git)
 └── task_distribution.pdf
