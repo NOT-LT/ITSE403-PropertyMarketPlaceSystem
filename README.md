@@ -1,4 +1,4 @@
-# ITSE305-PropertyMarketPlaceSystem
+# ITSE403-PropertyMarketPlaceSystem
 
 | Student Name          | Student ID | Use Case                                         | Responsibilities                                                                  |
 | --------------------- | ---------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
