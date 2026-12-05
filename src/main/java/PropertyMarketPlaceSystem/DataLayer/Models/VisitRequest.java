@@ -2,7 +2,7 @@ package PropertyMarketPlaceSystem.DataLayer.Models;
 
 import java.time.LocalDateTime;
 
-public final class ViewingRequest {
+public final class VisitRequest {
     public enum Status { PENDING, ACCEPTED, DECLINED, CANCELLED }
 
     private final int id;
@@ -11,11 +11,11 @@ public final class ViewingRequest {
     private final LocalDateTime requestedTime;
     private final Status status;
 
-    public ViewingRequest(int id, Property property, String requesterId, LocalDateTime requestedTime) {
+    public VisitRequest(int id, Property property, String requesterId, LocalDateTime requestedTime) {
         this(id, property, requesterId, requestedTime, Status.PENDING);
     }
 
-    private ViewingRequest(int id, Property property, String requesterId, LocalDateTime requestedTime, Status status) {
+    private VisitRequest(int id, Property property, String requesterId, LocalDateTime requestedTime, Status status) {
         this.id = id;
         this.property = property;
         this.requesterId = requesterId;
@@ -52,7 +52,7 @@ public final class ViewingRequest {
         return this.property == property;
     }
 
-    public ViewingRequest withStatus(Status status) {
-        return new ViewingRequest(id, property, requesterId, requestedTime, status);
+    public VisitRequest withStatus(Status status) {
+        return new VisitRequest(id, property, requesterId, requestedTime, status);
     }
 }

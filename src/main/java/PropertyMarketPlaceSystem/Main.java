@@ -4,11 +4,11 @@ import PropertyMarketPlaceSystem.ManageFavouriteProperties.ManageFavouriteProper
 import PropertyMarketPlaceSystem.ManageProperties.ManageProperties;
 import PropertyMarketPlaceSystem.ManageUserAccounts.ManageUserAccounts;
 import PropertyMarketPlaceSystem.SearchForProperties.SearchForProperties;
-import PropertyMarketPlaceSystem.ManageViewingRequests.ManageViewingRequests;
+import PropertyMarketPlaceSystem.ManageVisitRequests.ManageVisitRequests;
 import PropertyMarketPlaceSystem.DataLayer.ManageFavouritePropertiesDL;
 import PropertyMarketPlaceSystem.DataLayer.ManagePropertiesDL;
 import PropertyMarketPlaceSystem.DataLayer.ManageUserAccountsDL;
-import PropertyMarketPlaceSystem.DataLayer.ManageViewingRequestsDL;
+import PropertyMarketPlaceSystem.DataLayer.ManageVisitRequestsDL;
 import PropertyMarketPlaceSystem.DataLayer.SearchForPropertiesDL;
 import PropertyMarketPlaceSystem.DataLayer.Models.User;
 import PropertyMarketPlaceSystem.Helpers.ConsolePrinter;
@@ -31,8 +31,8 @@ public class Main {
             new ManageFavouriteProperties(new ManageFavouritePropertiesDL());
     private static final ManagePropertiesDL propertiesDL = new ManagePropertiesDL();
     private static final ManageProperties manageProperties = new ManageProperties(propertiesDL, manageUserAccounts);
-    private static final ManageViewingRequests manageViewingRequests =
-            new ManageViewingRequests(new ManageViewingRequestsDL(), propertiesDL, manageUserAccounts, Clock.systemDefaultZone());
+    private static final ManageVisitRequests manageVisitRequests =
+            new ManageVisitRequests(new ManageVisitRequestsDL(), propertiesDL, manageUserAccounts, Clock.systemDefaultZone());
 
     /**
      * Starts the application and displays the main menu in a loop until the user exits.
@@ -71,7 +71,7 @@ public class Main {
                         manageUserAccounts.run(scanner);
                         break;
                     case 2:
-                        searchForProperties.run(scanner, manageViewingRequests::requestVisitPrompt);
+                        searchForProperties.run(scanner, manageVisitRequests::requestVisitPrompt);
                         break;
                     case 3:
                         User currentUser = manageUserAccounts.getCurrentUser();
@@ -85,7 +85,7 @@ public class Main {
                         manageProperties.run(scanner);
                         break;
                     case 5:
-                        manageViewingRequests.run(scanner);
+                        manageVisitRequests.run(scanner);
                         break;
                     case 0: // Exit the system
                         ConsolePrinter.success("Exiting system...");

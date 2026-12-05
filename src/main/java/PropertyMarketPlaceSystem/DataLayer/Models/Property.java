@@ -14,10 +14,10 @@ public class Property {
     private int bedrooms;
     private int bathrooms;
     private int NumberOfFloors;
-    private ViewingWindow viewingWindow;
+    private VisitWindow visitWindow;
 
-    public record ViewingWindow(LocalDateTime start, LocalDateTime end) {
-        public ViewingWindow {
+    public record VisitWindow(LocalDateTime start, LocalDateTime end) {
+        public VisitWindow {
             if (start == null || end == null || !end.isAfter(start)) {
                 throw new IllegalArgumentException("Enter a start and an end, with the end after the start.");
             }
@@ -41,12 +41,12 @@ public class Property {
     }
 
     // Getters and setters
-    public ViewingWindow getViewingWindow() {
-        return viewingWindow;
+    public VisitWindow getVisitWindow() {
+        return visitWindow;
     }
 
-    public void setViewingWindow(ViewingWindow viewingWindow) {
-        this.viewingWindow = viewingWindow;
+    public void setVisitWindow(VisitWindow visitWindow) {
+        this.visitWindow = visitWindow;
     }
 
     public int getId() {
