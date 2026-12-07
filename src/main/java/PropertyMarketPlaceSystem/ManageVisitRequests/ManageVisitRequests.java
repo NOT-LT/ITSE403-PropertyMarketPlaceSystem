@@ -196,8 +196,8 @@ public class ManageVisitRequests {
             ConsolePrinter.print("5. Set or change a visit window");
             ConsolePrinter.print("6. Remove a visit window");
             ConsolePrinter.print("0. Back");
-
-            switch (ConsolePrinter.prompt(scanner, "\nEnter your choice: ").trim()) {
+            String input = ConsolePrinter.prompt(scanner, "\nEnter your choice: ").trim();
+            switch (input) {
                 case "1" -> requestVisitPrompt(scanner);
                 case "2" -> getMyVisitRequests();
                 case "3" -> requestIdPrompt(scanner, this::cancelVisitRequest);

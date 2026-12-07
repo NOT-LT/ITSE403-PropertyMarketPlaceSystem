@@ -1,0 +1,70 @@
+// Graphviz DOT layout. Render exact positions: neato -n2 -Tsvg FILE.dot -o FILE.svg
+// To re-layout after edits: dot -Tsvg FILE.dot -o FILE.svg (automatic external label placement).
+digraph {
+	graph [bb="0,0,415,465",
+		bgcolor=white,
+		fontname="Liberation Serif",
+		forcelabels=true,
+		nodesep=0.60,
+		outputorder=edgesfirst,
+		pad=0.35,
+		rankdir=TB,
+		ranksep=0.85,
+		splines=polyline
+	];
+	node [color=black,
+		fontcolor=black,
+		fontname="Liberation Serif",
+		fontsize=13,
+		label="\N",
+		margin="0.13,0.09",
+		penwidth=1.05,
+		shape=box
+	];
+	edge [arrowsize=0.72,
+		color=black,
+		fontname="Liberation Serif",
+		fontsize=12
+	];
+	n1	[height=0.5,
+		label="Initialize: requestId",
+		pos="202.5,433",
+		width=1.7222,
+		xlabel=1,
+		xlp="255.50,460.00"];
+	n2	[height=0.5,
+		label="ViewingRequest request = findPendingRequestForOwner(requestId);",
+		pos="202.5,334",
+		width=5.4306,
+		xlabel=2,
+		xlp="389.00,361.00"];
+	n1:s -> n2:n	[pos="e,202.5,352 202.5,415 202.5,415 202.5,375.77 202.5,359.23"];
+	n3	[fixedsize=true,
+		height=0.94444,
+		label="request != null",
+		pos="202.5,219",
+		shape=diamond,
+		width=1.7778,
+		xlabel=3,
+		xlp="235.78,251.00"];
+	n2:s -> n3:n	[pos="e,202.5,253 202.5,316 202.5,316 202.5,276.77 202.5,260.23"];
+	n4	[height=0.5,
+		label="updateStatus(request, Status.DECLINED);",
+		pos="290.5,92",
+		width=3.4583,
+		xlabel=4,
+		xlp="406.00,119.00"];
+	n3:e -> n4:n	[label=T,
+		lp="287.5,147.5",
+		pos="e,290.5,110 267.5,219 267.5,219 283.87,141.4 288.99,117.15"];
+	m1	[fixedsize=true,
+		height=0.15278,
+		label="",
+		pos="139.5,5.5",
+		shape=circle,
+		width=0.15278];
+	n3:w -> m1:n	[label=F,
+		lp="141,92",
+		pos="e,139.5,11 137.5,219 137.5,219 137.5,74 137.5,74 137.5,74 138.75,34.775 139.27,18.227"];
+	n4:s -> m1:n	[pos="e,139.5,11 290.5,74 290.5,74 175.92,26.195 146.38,13.871"];
+}

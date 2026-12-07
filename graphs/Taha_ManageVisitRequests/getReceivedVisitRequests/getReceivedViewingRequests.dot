@@ -1,0 +1,74 @@
+digraph getReceivedViewingRequests {
+    graph [rankdir=TB, splines=line, nodesep=0.45, ranksep=0.45, bgcolor=white, pad=0.18];
+    node [shape=box, fontname="Liberation Serif", fontsize=12, margin="0.12,0.10"];
+    edge [fontname="Liberation Serif", fontsize=12, arrowsize=0.7];
+
+    n1 [label="User currentUser = requireCurrentUser();", xlabel="1", group=top];
+    n2 [shape=diamond, label="currentUser == null", xlabel="2", group=top];
+    n3 [label="return List.of();", xlabel="3", group=early];
+    n4 [label="List<ViewingRequest> allRequests = new ArrayList<>(requestsDL.getAllRequests());\nList<ViewingRequest> requests = new ArrayList<>();\nint i = 0", xlabel="4", group=main];
+    loop [shape=circle, label="", width=0.13, height=0.13, fixedsize=true, group=main];
+    n5 [shape=diamond, label="i < allRequests.size()", xlabel="5", group=main];
+    n6 [label="ViewingRequest request = allRequests.get(i);", xlabel="6", group=body];
+    n7 [shape=diamond, label="ownsRequestedProperty(currentUser, request)", xlabel="7", group=body];
+    n8 [label="requests.add(request);", xlabel="8", group=add];
+    n9 [label="i++", xlabel="9", group=body];
+    n10 [label="requests = Collections.unmodifiableList(requests);\nprintRequests(requests, \"You have not received any visit requests.\");", xlabel="10", group=exit];
+    n11 [label="return requests;", xlabel="11", group=exit];
+
+    // Invisible routing guides, not CFG nodes.
+    node [shape=none, width=0, height=0, margin=0, label="", style=invis, fixedsize=true];
+    f2 [group=main]; t2 [group=early];
+    f5 [group=exit]; t5 [group=body];
+    f7 [group=skip]; t7 [group=add];
+    f8 [group=skip]; f9 [group=skip]; t9 [group=add];
+    r0 [group=right]; r5 [group=right]; r6 [group=right];
+    r7 [group=right]; r8 [group=right]; r9 [group=right];
+    bottom [group=body]; rBottom [group=right];
+
+    n1:s -> n2:n [weight=20];
+    f2 -> n2 [arrowhead=none, xlabel="F"];
+    n2 -> t2 [arrowhead=none, xlabel="T"];
+    f2 -> n4:n [weight=20];
+    t2 -> n3:n [weight=20];
+    n4:s -> loop:n [weight=20];
+    loop:s -> n5:n [weight=20];
+    f5 -> n5 [arrowhead=none, xlabel="F"];
+    n5 -> t5 [arrowhead=none, xlabel="T"];
+    f5 -> n10:n [weight=20];
+    t5 -> n6:n [weight=20];
+    n6:s -> n7:n [weight=20];
+    n10:s -> n11:n [weight=20];
+    f7 -> n7 [arrowhead=none, xlabel="F"];
+    n7 -> t7 [arrowhead=none, xlabel="T"];
+    t7 -> n8:n [weight=20];
+    f7 -> f8 -> f9 [style=invis, arrowhead=none, weight=100];
+    f7 -> f9 [arrowhead=none, constraint=false, headclip=false, tailclip=false];
+    f9 -> n9;
+    n8:s -> t9 [arrowhead=none, weight=20];
+    n9 -> t9 [dir=back];
+    n9 -> bottom [arrowhead=none, weight=20, headclip=false];
+    bottom -> rBottom [arrowhead=none, headclip=false, tailclip=false];
+    r0 -> r5 -> r6 -> r7 -> r8 -> r9 -> rBottom [style=invis, arrowhead=none, weight=100];
+    r0 -> rBottom [arrowhead=none, constraint=false, headclip=false, tailclip=false];
+    loop -> r0 [dir=back, constraint=false];
+
+    {rank=same; f2; n2; t2;}
+    {rank=same; n4; n3;}
+    {rank=same; loop; r0;}
+    {rank=same; f5; n5; t5; r5;}
+    {rank=same; n10; n6; r6;}
+    {rank=same; n11; f7; n7; t7; r7;}
+    {rank=same; f8; n8; r8;}
+    {rank=same; f9; n9; t9; r9;}
+    {rank=same; bottom; rBottom;}
+
+    // Layout constraints only.
+    edge [style=invis, arrowhead=none, weight=20];
+    n4 -> n3;
+    t5 -> r5;
+    n10 -> n6 -> r6;
+    n11 -> f7; t7 -> r7;
+    f8 -> n8 -> r8;
+    t9 -> r9;
+}
