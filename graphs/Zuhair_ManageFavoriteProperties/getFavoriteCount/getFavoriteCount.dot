@@ -1,0 +1,17 @@
+digraph CFG {
+ graph [layout=neato, splines=polyline, overlap=true, bgcolor=white, pad=0.25, dpi=300, outputorder=edgesfirst];
+ node [shape=box, fontname="Tinos", fontsize=14, color=black, penwidth=1, fixedsize=true, pin=true];
+ edge [color=black, penwidth=1, arrowsize=0.75];
+ n1 [label="Initialize: user", pos="0,216!", width=1.8, height=0.5];
+ n2 [shape=diamond,label="user == null",pos="0,126!",width=2,height=0.85];
+ n3 [label="return 0;",pos="155,0!",width=1.4,height=0.5];
+ n4 [label="return favoritesDataLayer.getFavorites(user).size();",pos="-220,0!",width=5.0,height=0.5];
+ node [shape=plaintext,width=0.2,height=0.2,fontsize=13];
+ a1 [label="1",pos="75,240!"]; a2 [label="2",pos="43,157!"]; a3 [label="3",pos="216,24!"]; a4 [label="4",pos="-28,24!"];
+ t [label="T",pos="87,139!"]; f [label="F",pos="-87,139!"];
+ node [shape=point,width=0,height=0,label="",style=invis];
+ r [pos="155,126!"]; l [pos="-220,126!"];
+ n1:s -> n2:n;
+ n2:e -> r [arrowhead=none]; r -> n3:n;
+ n2:w -> l [arrowhead=none]; l -> n4:n;
+}

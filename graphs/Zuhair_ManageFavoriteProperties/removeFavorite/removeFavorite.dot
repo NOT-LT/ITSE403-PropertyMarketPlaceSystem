@@ -1,0 +1,29 @@
+digraph CFG {
+ graph [layout=neato, splines=line, overlap=true, bgcolor=white, pad=0.2, dpi=300, outputorder=edgesfirst];
+ node [shape=box,fontname="Tinos",fontsize=14,fixedsize=true,penwidth=1];
+ edge [color=black,penwidth=1,arrowsize=0.75];
+ n1 [label="Initialize: user, propertyId",pos="0,720!",width=3.1,height=0.5];
+ n2 [shape=diamond,label="user == null",pos="0,630!",width=2,height=0.85];
+ n3 [label="return false;",pos="400,565!",width=1.6,height=0.5];
+ n4 [label="Property property = findPropertyById(propertyId);",pos="0,510!",width=4.8,height=0.5];
+ n5 [shape=diamond,label="property == null",pos="0,420!",width=2.5,height=0.85];
+ n6 [label="ConsolePrinter.error(\"Property not found.\");\nreturn false;",pos="400,350!",width=4.4,height=0.7];
+ n7 [shape=diamond,label="!favoritesDataLayer.isFavorite(user, property)",pos="0,270!",width=6.2,height=1];
+ n8 [label="ConsolePrinter.error(\"Property not in favorites.\");\nreturn false;",pos="400,190!",width=4.8,height=0.7];
+ n9 [label="favoritesDataLayer.removeFavorite(user, property);\nConsolePrinter.success(\"Property removed from favorites.\");\nreturn true;",pos="0,45!",width=6.1,height=0.95];
+ node [shape=plaintext,width=0.25,height=0.22,fontsize=13];
+ a1 [label="1",pos="120,745!"]; a2 [label="2",pos="48,663!"]; a3 [label="3",pos="466,590!"]; a4 [label="4",pos="183,535!"]; a5 [label="5",pos="58,453!"]; a6 [label="6",pos="568,382!"]; a7 [label="7",pos="115,310!"]; a8 [label="8",pos="582,222!"]; a9 [label="9",pos="230,86!"];
+ t2 [label="T",pos="90,643!"]; f2 [label="F",pos="-90,643!"]; t5 [label="T",pos="108,433!"]; f5 [label="F",pos="-108,433!"]; t7 [label="T",pos="242,283!"]; f7 [label="F",pos="-242,283!"];
+ node [shape=point,width=0,height=0,label="",style=invis];
+ r2 [pos="400,630!"]; l2 [pos="-260,630!"]; l2b [pos="-260,550!"]; l2c [pos="0,550!"];
+ r5 [pos="400,420!"]; l5 [pos="-260,420!"]; l5b [pos="-260,325!"]; l5c [pos="0,325!"];
+ r7 [pos="400,270!"]; l7 [pos="-260,270!"]; l7b [pos="-260,100!"]; l7c [pos="0,100!"];
+ n1:s -> n2:n;
+ n2:e -> r2 [arrowhead=none]; r2 -> n3:n;
+ n2:w -> l2 -> l2b -> l2c [arrowhead=none]; l2c -> n4:n;
+ n4:s -> n5:n;
+ n5:e -> r5 [arrowhead=none]; r5 -> n6:n;
+ n5:w -> l5 -> l5b -> l5c [arrowhead=none]; l5c -> n7:n;
+ n7:e -> r7 [arrowhead=none]; r7 -> n8:n;
+ n7:w -> l7 -> l7b -> l7c [arrowhead=none]; l7c -> n9:n;
+}
